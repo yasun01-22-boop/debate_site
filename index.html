@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>反対意見ジェネレーター（アニメーション版・完全版）</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2em auto; line-height: 1.6; }
+    h1 { text-align: center; }
+    p.description { text-align: center; font-weight: bold; margin-bottom: 1.5em; }
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8em;
+    }
+    button {
+      padding: 0.8em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      color: white;
+      transition: transform 0.1s ease-in-out;
+    }
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+    .cat1 { background-color: #e74c3c; } /* 赤 */
+    .cat2 { background-color: #3498db; } /* 青 */
+    .cat3 { background-color: #2ecc71; } /* 緑 */
+    .cat4 { background-color: #f39c12; } /* オレンジ */
+    .cat5 { background-color: #9b59b6; } /* 紫 */
+    .cat6 { background-color: #1abc9c; } /* 水色 */
+    .cat7 { background-color: #d35400; } /* 濃いオレンジ */
+    .cat8 { background-color: #7f8c8d; } /* グレー */
+    .cat9 { background-color: #27ae60; } /* 深緑 */
+    .cat10 { background-color: #8e44ad; } /* 濃い紫 */
+    .cat11 { background-color: #2980b9; } /* 濃い青 */
+    .cat12 { background-color: #c0392b; } /* 濃い赤 */
+    #result {
+      margin-top: 2em;
+      padding: 1em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+      min-height: 100px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>反対意見ジェネレーター</h1>
+  <p class="description">自分の選んだテーマと立場のボタンを押してください。それに対する反論が自動で表示されます。</p>
 
+  <div class="button-grid">
+    <button class="cat1" onclick="showOpinion('宿題はなくすべきだ')">宿題はなくすべきだ</button>
+    <button class="cat7" onclick="showOpinion('宿題はなくすべきではない')">宿題はなくすべきではない</button>
+
+    <button class="cat2" onclick="showOpinion('テストの回数は減らすべきだ')">テストの回数は減らすべきだ</button>
+    <button class="cat8" onclick="showOpinion('テストの回数は減らすべきではない')">テストの回数は減らすべきではない</button>
+
+    <button class="cat3" onclick="showOpinion('制服の着用は自由にすべきだ')">制服の着用は自由にすべきだ</button>
+    <button class="cat9" onclick="showOpinion('制服の着用は自由にすべきではない')">制服の着用は自由にすべきではない</button>
+
+    <button class="cat4" onclick="showOpinion('プラスチックの使用を禁止すべきだ')">プラスチックの使用を禁止すべきだ</button>
+    <button class="cat10" onclick="showOpinion('プラスチックの使用を禁止すべきではない')">プラスチックの使用を禁止すべきではない</button>
+
+    <button class="cat5" onclick="showOpinion('再生可能エネルギーをもっと使うべきだ')">再生可能エネルギーをもっと使うべきだ</button>
+    <button class="cat11" onclick="showOpinion('再生可能エネルギーをもっと使うべきではない')">再生可能エネルギーをもっと使うべきではない</button>
+
+    <button class="cat6" onclick="showOpinion('フードロスを減らすべきだ')">フードロスを減らすべきだ</button>
+    <button class="cat12" onclick="showOpinion('フードロスを減らすべきではない')">フードロスを減らすべきではない</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const rebuttals = {
+      "宿題はなくすべきだ": [
+        "反論: 宿題をなくすと、授業内容の復習機会が減り学力の定着が難しくなります。",
+        "理由1: 学校の授業だけでは理解しきれない部分を補うのが宿題の役割です。",
+        "理由2: 自学自習の習慣をつけるために宿題は重要です。",
+        "理由3: 保護者が子どもの学習状況を把握するきっかけになります。"
+      ],
+      "宿題はなくすべきではない": [
+        "反論: 宿題が多すぎると生徒の自由時間や睡眠が削られ、逆効果です。",
+        "理由1: 過度な宿題は学習意欲を下げてしまう恐れがあります。",
+        "理由2: 家庭環境によっては宿題を十分にできず、不公平が生じます。",
+        "理由3: 部活動や趣味の時間が奪われ、心身のバランスが崩れます。"
+      ],
+      "テストの回数は減らすべきだ": [
+        "反論: テストの回数を減らすと、学習理解度を正しく測れなくなります。",
+        "理由1: 定期的なテストは学習の定着を確認する重要な機会です。",
+        "理由2: 回数が少ないと、一度のテストでの失敗が成績に大きく影響します。",
+        "理由3: テストがあることで日常的に学習習慣が維持されます。"
+      ],
+      "テストの回数は減らすべきではない": [
+        "反論: テストが多すぎると生徒の精神的負担が大きくなります。",
+        "理由1: 頻繁なテストは不安やストレスを高め、学習意欲を下げます。",
+        "理由2: 試験勉強に追われて深い学びができなくなります。",
+        "理由3: 教師にとっても採点業務が過重になり教育の質が下がります。"
+      ],
+      "制服の着用は自由にすべきだ": [
+        "反論: 制服をなくすと、生徒間で服装の格差が目立ち不公平感が出ます。",
+        "理由1: 制服は家庭の経済格差を目立たせない役割を持ちます。",
+        "理由2: 毎日の服装選びの負担が減り、学習に集中できます。",
+        "理由3: 制服は学校の一体感や秩序を作る効果があります。"
+      ],
+      "制服の着用は自由にすべきではない": [
+        "反論: 制服を強制すると、生徒の個性や自由を奪ってしまいます。",
+        "理由1: 自由な服装は自己表現の大切な手段です。",
+        "理由2: 制服の購入費が家庭の負担になることがあります。",
+        "理由3: 制服が必ずしも快適でなく、健康に悪影響を与える場合があります。"
+      ],
+      "プラスチックの使用を禁止すべきだ": [
+        "反論: プラスチックを全面的に禁止すると、日常生活に大きな混乱が生じます。",
+        "理由1: 医療や食品保存など、プラスチックが不可欠な分野があります。",
+        "理由2: 代替素材はコストが高く、環境負荷が逆に増えることもあります。",
+        "理由3: 突然の禁止は経済活動に深刻な影響を与えます。"
+      ],
+      "プラスチックの使用を禁止すべきではない": [
+        "反論: プラスチック使用を制限しないと、環境破壊が進みます。",
+        "理由1: プラスチックごみは海洋汚染の大きな原因です。",
+        "理由2: 分解に数百年かかり、未来世代に負担を残します。",
+        "理由3: 使い捨て文化を助長し、持続可能な社会の実現を妨げます。"
+      ],
+      "再生可能エネルギーをもっと使うべきだ": [
+        "反論: 再生可能エネルギーだけに依存すると、安定供給が難しくなります。",
+        "理由1: 太陽光や風力は天候に左右されやすいです。",
+        "理由2: 発電コストや設備投資が高額になる場合があります。",
+        "理由3: 蓄電技術がまだ十分に発展していないため、大規模利用は課題があります。"
+      ],
+      "再生可能エネルギーをもっと使うべきではない": [
+        "反論: 再生可能エネルギーを使わなければ、環境問題が悪化します。",
+        "理由1: 化石燃料依存は温暖化を加速させます。",
+        "理由2: 資源の枯渇を招き、長期的に持続できません。",
+        "理由3: 再生可能エネルギーは地域産業の活性化にもつながります。"
+      ],
+      "フードロスを減らすべきだ": [
+        "反論: フードロス削減を優先しすぎると、食品の供給や流通に制約が出ます。",
+        "理由1: 消費期限を短くすると流通が不安定になります。",
+        "理由2: 廃棄を減らすために価格が上がる可能性があります。",
+        "理由3: 食品業界に過度な負担をかける恐れがあります。"
+      ],
+      "フードロスを減らすべきではない": [
+        "反論: フードロスを減らさなければ、環境や社会に悪影響を及ぼします。",
+        "理由1: 大量廃棄は温室効果ガスを増加させます。",
+        "理由2: 食料資源を無駄にすることは倫理的に問題です。",
+        "理由3: 廃棄処理に多大なコストとエネルギーがかかります。"
+      ]
+    };
+
+    function typeWriterEffect(text, elementId, speed=40) {
+      let i = 0;
+      const element = document.getElementById(elementId);
+      element.innerHTML = "";
+      const interval = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if (i > text.length) clearInterval(interval);
+      }, speed);
+    }
+
+    function showOpinion(opinion) {
+      const resultDiv = document.getElementById("result");
+      if (rebuttals[opinion]) {
+        const text = rebuttals[opinion].join("\n");
+        typeWriterEffect(text, "result");
+      } else {
+        resultDiv.innerHTML = "その意見に対する反論はまだ登録されていません。";
+      }
+    }
+  </script>
+</body>
+</html>
